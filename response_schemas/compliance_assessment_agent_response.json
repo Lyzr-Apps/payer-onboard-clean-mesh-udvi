@@ -1,0 +1,54 @@
+{
+  "agent_name": "Compliance Assessment Agent",
+  "agent_id": "6995dd4a735bfbbf0afc6242",
+  "description": "Evaluates provider data against payer-specific enrollment criteria including network adequacy, specialty requirements, and regulatory standards",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "overall_status": "string",
+      "compliance_score": "number",
+      "criteria_evaluated": "number",
+      "passed_count": "number",
+      "failed_count": "number",
+      "compliance_results": [
+        {
+          "criterion": "string",
+          "category": "string",
+          "status": "string",
+          "finding": "string",
+          "severity": "string"
+        }
+      ],
+      "risk_level": "string",
+      "summary": "string",
+      "recommendations": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "overall_status": "Overall compliance status: compliant, conditionally_compliant, or non_compliant",
+      "compliance_score": 0,
+      "criteria_evaluated": 0,
+      "passed_count": 0,
+      "failed_count": 0,
+      "compliance_results": [
+        {
+          "criterion": "Criterion name",
+          "category": "Category of criterion",
+          "status": "Status: pass, conditional, or fail",
+          "finding": "Details of finding",
+          "severity": "Severity: low, medium, high, or critical"
+        }
+      ],
+      "risk_level": "Overall risk level: low, medium, or high",
+      "summary": "Summary of compliance assessment",
+      "recommendations": [
+        "sample string"
+      ]
+    }
+  }
+}

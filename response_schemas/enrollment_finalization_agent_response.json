@@ -1,0 +1,56 @@
+{
+  "agent_name": "Enrollment Finalization Agent",
+  "agent_id": "6995dd72ac522f414618c8d0",
+  "description": "Generates the final provider enrollment summary document after human approval, consolidating all validation results and compliance status",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "enrollment_reference": "string",
+      "provider_name": "string",
+      "npi": "string",
+      "specialty": "string",
+      "enrollment_status": "string",
+      "effective_date": "string",
+      "document_summary": "string",
+      "validation_summary": "string",
+      "credential_summary": "string",
+      "compliance_summary": "string",
+      "conditions": [
+        "string"
+      ],
+      "next_steps": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "enrollment_reference": "Unique enrollment reference number",
+      "provider_name": "Provider full name",
+      "npi": "Provider NPI",
+      "specialty": "Provider specialty",
+      "enrollment_status": "ENROLLED, CONDITIONALLY_ENROLLED, or DENIED",
+      "effective_date": "Enrollment effective date",
+      "document_summary": "Executive summary of the enrollment document",
+      "validation_summary": "Summary of data validation results",
+      "credential_summary": "Summary of credential verification",
+      "compliance_summary": "Summary of compliance assessment",
+      "conditions": [
+        "sample string"
+      ],
+      "next_steps": [
+        "sample string"
+      ]
+    }
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

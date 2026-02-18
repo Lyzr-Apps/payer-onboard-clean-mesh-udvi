@@ -1,0 +1,76 @@
+{
+  "agent_name": "Provider Onboarding Manager",
+  "agent_id": "6995dd62f77e037f6b9dfb79",
+  "description": "Coordinates sub-agents to validate, verify, and assess provider data; aggregates results into a unified onboarding readiness report",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "overall_recommendation": "string",
+      "readiness_score": "number",
+      "provider_name": "string",
+      "npi": "string",
+      "specialty": "string",
+      "executive_summary": "string",
+      "data_validation": {
+        "status": "string",
+        "issues_found": "number",
+        "details": "string"
+      },
+      "credential_verification": {
+        "status": "string",
+        "verified_count": "number",
+        "flagged_count": "number",
+        "details": "string"
+      },
+      "compliance_assessment": {
+        "status": "string",
+        "compliance_score": "number",
+        "risk_level": "string",
+        "details": "string"
+      },
+      "critical_issues": [
+        "string"
+      ],
+      "action_items": [
+        "string"
+      ],
+      "assessment_date": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "overall_recommendation": "Overall recommendation: APPROVE, CONDITIONAL, or DENY",
+      "readiness_score": 0,
+      "provider_name": "Name of the provider assessed",
+      "npi": "Provider NPI number",
+      "specialty": "Provider specialty",
+      "executive_summary": "Brief executive summary",
+      "data_validation": {
+        "status": "Validation status",
+        "issues_found": 0,
+        "details": "Summary of validation findings"
+      },
+      "credential_verification": {
+        "status": "Verification status",
+        "verified_count": 0,
+        "flagged_count": 0,
+        "details": "Summary of verification findings"
+      },
+      "compliance_assessment": {
+        "status": "Compliance status",
+        "compliance_score": 0,
+        "risk_level": "Risk level",
+        "details": "Summary of compliance findings"
+      },
+      "critical_issues": [
+        "sample string"
+      ],
+      "action_items": [
+        "sample string"
+      ],
+      "assessment_date": "Date of assessment"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "agent_name": "Data Validation Agent",
+  "agent_id": "6995dd4a534a98354ae11816",
+  "description": "Checks submitted provider fields for completeness, formatting correctness, and flags missing or inconsistent data entries",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "overall_status": "string",
+      "fields_checked": "number",
+      "issues_found": "number",
+      "validation_results": [
+        {
+          "field_name": "string",
+          "status": "string",
+          "message": "string"
+        }
+      ],
+      "summary": "string",
+      "recommendations": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "overall_status": "Overall validation status: pass, warning, or fail",
+      "fields_checked": 0,
+      "issues_found": 0,
+      "validation_results": [
+        {
+          "field_name": "Name of the field checked",
+          "status": "Field status: pass, warning, or fail",
+          "message": "Explanation of status"
+        }
+      ],
+      "summary": "Brief summary of validation findings",
+      "recommendations": [
+        "sample string"
+      ]
+    }
+  }
+}

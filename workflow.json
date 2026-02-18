@@ -1,0 +1,119 @@
+{
+  "workflow_name": "Provider Data Management System for Healthcare Payer Onboarding",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Provider Data Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "manager_agent",
+      "type": "Agent",
+      "label": "Provider Onboarding Manager",
+      "nodeCategory": "agent",
+      "agent_id": "6995dd62f77e037f6b9dfb79",
+      "config": {
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1,
+        "type": "manager",
+        "managed_agents": [
+          "6995dd4a534a98354ae11816",
+          "6995dd4a735bfbbf0afc6240",
+          "6995dd4a735bfbbf0afc6242"
+        ]
+      }
+    },
+    {
+      "id": "data_validation_agent",
+      "type": "Agent",
+      "label": "Data Validation Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6995dd4a534a98354ae11816",
+      "config": {
+        "provider": "Google",
+        "model": "gemini-2.5-pro",
+        "temperature": 0.1,
+        "top_p": 1,
+        "type": "sub_agent"
+      }
+    },
+    {
+      "id": "credential_verification_agent",
+      "type": "Agent",
+      "label": "Credential Verification Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6995dd4a735bfbbf0afc6240",
+      "config": {
+        "provider": "Perplexity",
+        "model": "sonar-pro",
+        "temperature": 0.1,
+        "top_p": 1,
+        "type": "sub_agent"
+      }
+    },
+    {
+      "id": "compliance_assessment_agent",
+      "type": "Agent",
+      "label": "Compliance Assessment Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6995dd4a735bfbbf0afc6242",
+      "config": {
+        "provider": "Anthropic",
+        "model": "claude-sonnet-4-5",
+        "temperature": 0.2,
+        "top_p": 1,
+        "type": "sub_agent"
+      }
+    },
+    {
+      "id": "enrollment_finalization_agent",
+      "type": "Agent",
+      "label": "Enrollment Finalization Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6995dd72ac522f414618c8d0",
+      "config": {
+        "provider": "OpenAI",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1,
+        "type": "independent",
+        "file_output": true
+      }
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Enrollment Report",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "manager_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "data_validation_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "credential_verification_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "compliance_assessment_agent"
+    },
+    {
+      "source": "manager_agent",
+      "target": "enrollment_finalization_agent"
+    },
+    {
+      "source": "enrollment_finalization_agent",
+      "target": "output_node"
+    }
+  ]
+}

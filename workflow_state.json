@@ -1,0 +1,64 @@
+{
+  "workflow_name": "Provider Data Management System for Healthcare Payer Onboarding",
+  "created_at": "2026-02-18",
+  "agents": {
+    "data_validation_agent": {
+      "agent_id": "6995dd4a534a98354ae11816",
+      "name": "Data Validation Agent",
+      "type": "sub_agent",
+      "provider": "Google",
+      "model": "gemini-2.5-pro",
+      "managed_by": "6995dd62f77e037f6b9dfb79"
+    },
+    "credential_verification_agent": {
+      "agent_id": "6995dd4a735bfbbf0afc6240",
+      "name": "Credential Verification Agent",
+      "type": "sub_agent",
+      "provider": "Perplexity",
+      "model": "sonar-pro",
+      "managed_by": "6995dd62f77e037f6b9dfb79"
+    },
+    "compliance_assessment_agent": {
+      "agent_id": "6995dd4a735bfbbf0afc6242",
+      "name": "Compliance Assessment Agent",
+      "type": "sub_agent",
+      "provider": "Anthropic",
+      "model": "claude-sonnet-4-5",
+      "managed_by": "6995dd62f77e037f6b9dfb79"
+    },
+    "provider_onboarding_manager": {
+      "agent_id": "6995dd62f77e037f6b9dfb79",
+      "name": "Provider Onboarding Manager",
+      "type": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "6995dd4a534a98354ae11816",
+        "6995dd4a735bfbbf0afc6240",
+        "6995dd4a735bfbbf0afc6242"
+      ]
+    },
+    "enrollment_finalization_agent": {
+      "agent_id": "6995dd72ac522f414618c8d0",
+      "name": "Enrollment Finalization Agent",
+      "type": "independent",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "file_output": true
+    }
+  },
+  "agent_ids": [
+    "6995dd4a534a98354ae11816",
+    "6995dd4a735bfbbf0afc6240",
+    "6995dd4a735bfbbf0afc6242",
+    "6995dd62f77e037f6b9dfb79",
+    "6995dd72ac522f414618c8d0"
+  ],
+  "response_schemas": [
+    "response_schemas/data_validation_agent_response.json",
+    "response_schemas/credential_verification_agent_response.json",
+    "response_schemas/compliance_assessment_agent_response.json",
+    "response_schemas/provider_onboarding_manager_response.json",
+    "response_schemas/enrollment_finalization_agent_response.json"
+  ]
+}
